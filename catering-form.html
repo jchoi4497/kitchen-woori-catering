@@ -412,10 +412,8 @@
     overflow-y: auto;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    margin: 0;
+    margin: 20px;
+    z-index: 1001;
   }
 
   .catering-modal-header {
@@ -1716,8 +1714,29 @@
     const addBtn = document.getElementById('modalAddBtn');
     addBtn.textContent = existingData ? 'Update Selection' : 'Add to Selection';
 
-    // Show modal (centered on screen)
+    // Position modal near clicked element
     document.getElementById('customModal').classList.add('active');
+
+    const modal = document.querySelector('.catering-modal');
+    const rect = clickedElement.getBoundingClientRect();
+
+    // Position modal to the right of clicked element, or left if not enough space
+    let left = rect.right + 20;
+    let top = rect.top;
+
+    // If modal would go off right edge, position to the left instead
+    if (left + 500 > window.innerWidth) {
+      left = Math.max(20, rect.left - 520);
+    }
+
+    // If modal would go off bottom, adjust top position
+    const modalHeight = 600; // approximate
+    if (top + modalHeight > window.innerHeight) {
+      top = Math.max(20, window.innerHeight - modalHeight - 20);
+    }
+
+    modal.style.top = top + 'px';
+    modal.style.left = left + 'px';
   }
 
   function closeModal() {
