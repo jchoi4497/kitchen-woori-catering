@@ -12,7 +12,7 @@
   }
 
   body {
-    font-family: "Philosopher", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background-color: #FFFBEA;
     padding: 20px;
     line-height: 1.6;
@@ -22,13 +22,7 @@
   }
 
   .catering-form-wrapper {
-    font-family:
-      'Philosopher',
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     max-width: 752px;
     margin: 0 auto;
     background-color: #ffffff;
@@ -351,13 +345,7 @@
     font-size: 15px;
     line-height: 1.5;
     font-weight: 500;
-    font-family:
-      'Philosopher',
-      -apple-system,
-      BlinkMacSystemFont,
-      'Segoe UI',
-      Roboto,
-      sans-serif;
+    font-family: inherit;
   }
 
   .catering-notification-close {
@@ -657,6 +645,10 @@
   }
 
   @media (max-width: 768px) {
+    * {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
     body {
       padding: 10px;
       font-size: 16px;
@@ -666,6 +658,17 @@
     }
     .catering-body {
       padding: 20px 15px;
+    }
+    .catering-header h1 {
+      font-size: 24px;
+    }
+    .catering-header p {
+      font-size: 14px;
+    }
+    .catering-logo img {
+      max-width: 120px;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
     }
     .catering-section-header {
       margin: 20px -15px 15px;
@@ -679,13 +682,14 @@
       grid-template-columns: 1fr;
     }
     .catering-form-group label {
-      font-size: 15px;
+      font-size: 16px;
     }
     .catering-form-group input,
     .catering-form-group select,
     .catering-form-group textarea {
       font-size: 16px;
       padding: 14px;
+      border-width: 2px;
     }
     .catering-product-grid {
       grid-template-columns: repeat(2, 1fr);
@@ -694,13 +698,15 @@
     .catering-product-card {
       padding: 12px;
       border-radius: 10px;
+      border-width: 2px;
     }
     .catering-product-name {
-      font-size: 13px;
+      font-size: 14px;
       margin-bottom: 4px;
+      font-weight: 600;
     }
     .catering-product-description {
-      font-size: 11px;
+      font-size: 12px;
     }
     .catering-checkbox-group {
       grid-template-columns: 1fr;
@@ -1753,30 +1759,37 @@
     // Show modal
     document.getElementById('customModal').classList.add('active');
 
-    // Position modal where user clicked - right at that spot
     const modal = document.querySelector('.catering-modal');
-    const rect = clickedElement.getBoundingClientRect();
 
-    // Position modal right at the clicked card's position
-    let top = rect.top + window.scrollY;
-    let left = rect.left + window.scrollX;
+    // On mobile, always center. On desktop, position near click
+    if (window.innerWidth <= 768) {
+      // Mobile - center on screen
+      modal.style.top = '50%';
+      modal.style.left = '50%';
+      modal.style.transform = 'translate(-50%, -50%)';
+    } else {
+      // Desktop - position near clicked element
+      const rect = clickedElement.getBoundingClientRect();
+      let top = rect.top + window.scrollY;
+      let left = rect.left + window.scrollX;
 
-    // Make sure modal doesn't go off screen to the right
-    const modalWidth = 500;
-    if (left + modalWidth > window.innerWidth) {
-      left = window.innerWidth - modalWidth - 20;
+      // Keep modal on screen
+      const modalWidth = 500;
+      if (left + modalWidth > window.innerWidth) {
+        left = window.innerWidth - modalWidth - 20;
+      }
+      if (left < 20) left = 20;
+
+      const modalHeight = 600;
+      if (top + modalHeight > window.innerHeight + window.scrollY) {
+        top = Math.max(window.scrollY + 20, top - modalHeight + rect.height);
+      }
+      if (top < window.scrollY + 20) top = window.scrollY + 20;
+
+      modal.style.top = top + 'px';
+      modal.style.left = left + 'px';
+      modal.style.transform = 'none';
     }
-    if (left < 20) left = 20;
-
-    // Make sure modal doesn't go off screen at bottom
-    const modalHeight = 600; // approximate
-    if (top + modalHeight > window.innerHeight + window.scrollY) {
-      top = Math.max(window.scrollY + 20, top - modalHeight + rect.height);
-    }
-    if (top < window.scrollY + 20) top = window.scrollY + 20;
-
-    modal.style.top = top + 'px';
-    modal.style.left = left + 'px';
   }
 
   function closeModal() {
