@@ -411,8 +411,11 @@
     max-height: 80vh;
     overflow-y: auto;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-    position: absolute;
-    margin: 20px;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
   }
 
   .catering-modal-header {
@@ -675,9 +678,6 @@
     .catering-modal {
       width: calc(100% - 40px);
       max-width: none;
-      left: 20px !important;
-      top: 50px !important;
-      margin: 0;
     }
   }
 </style>
@@ -1716,21 +1716,7 @@
     const addBtn = document.getElementById('modalAddBtn');
     addBtn.textContent = existingData ? 'Update Selection' : 'Add to Selection';
 
-    // Position modal near the clicked element
-    const modal = document.querySelector('.catering-modal');
-    const rect = clickedElement.getBoundingClientRect();
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-    modal.style.top = rect.top + scrollTop + 'px';
-    modal.style.left = Math.max(20, rect.left) + 'px';
-
-    setTimeout(() => {
-      const modalRect = modal.getBoundingClientRect();
-      if (modalRect.right > window.innerWidth) {
-        modal.style.left = window.innerWidth - modalRect.width - 20 + 'px';
-      }
-    }, 0);
-
+    // Show modal (centered on screen)
     document.getElementById('customModal').classList.add('active');
   }
 
