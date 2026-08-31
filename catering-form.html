@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering Inquiry Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Philosopher", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #FFFBEA;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .form-container {
+            max-width: 752px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .form-header {
+            background-color: #FFE08A;
+            padding: 30px;
+            text-align: center;
+            border-bottom: 2px solid #E7D27A;
+        }
+
+        .form-logo {
+            margin-bottom: 20px;
+        }
+
+        .form-logo img {
+            max-width: 150px;
+            height: auto;
+        }
+
+        .form-header h1 {
+            color: #2F2500;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: #493f1a;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .form-body {
+            padding: 30px 38px;
+        }
+
+        .section-header {
+            background-color: #FFE08A;
+            padding: 15px 20px;
+            margin: 30px -38px 20px;
+            border-radius: 10px;
+        }
+
+        .section-header h3 {
+            color: #2F2500;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #2F2500;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .required {
+            color: #C62828;
+            margin-left: 4px;
+        }
+
+        .sub-label {
+            display: block;
+            color: #493f1a;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="date"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #C9A227;
+            border-radius: 10px;
+            background-color: #FFFDF7;
+            color: #2B2410;
+            font-size: 16px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: #C9A227;
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.25);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .checkbox-item:hover,
+        .radio-item:hover {
+            background-color: #FFF3C4;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .checkbox-item label,
+        .radio-item label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .product-section {
+            margin-top: 30px;
+        }
+
+        .filter-container {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .category-filter,
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background-color: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 14px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-color: #C9A227;
+        }
+
+        .product-card.selected {
+            border-color: #A67C00;
+            background-color: #FFF3C4;
+        }
+
+        .product-card.selected::before {
+            content: "✓";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: #A67C00;
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .product-name {
+            font-weight: 700;
+            font-size: 14px;
+            color: #1f2937;
+            margin-bottom: 6px;
+        }
+
+        .product-description {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background-color: #FFE08A;
+            color: #2F2500;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .submit-container {
+            margin-top: 40px;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 2px solid #E7D27A;
+        }
+
+        .submit-btn {
+            min-width: 200px;
+            padding: 14px 30px;
+            background-color: #A67C00;
+            color: #FFFFFF;
+            border: 1px solid #8C6800;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #856300;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .error-message {
+            color: #C62828;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: #C62828;
+            box-shadow: 0 0 3px #C62828;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .success-message {
+            background-color: #4CAF50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 20px 0;
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .form-body {
+                padding: 20px 15px;
+            }
+
+            .section-header {
+                margin: 20px -15px 15px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <!-- Header with Logo -->
+        <div class="form-header">
+            <div class="form-logo">
+                <img src="https://www.kitchenwoori.com/uploads/b/8bc60f1f83c02af5b27c0875773648fdd764f4b270ed72e9034ac7c857c6a4f0/website_logo_1675118193.png?width=400" alt="Kitchen Woori Logo">
+            </div>
+            <h1>Catering Inquiry</h1>
+            <p>Please provide the information requested below, and we will respond within 24 hours. Kitchen Woori is closed every January. Orders must be confirmed at least 3 days before the event date. A 30% deposit is required, with the remaining balance due before the event. A sample invoice can be provided once we receive your guest count and menu preferences.</p>
+        </div>
+
+        <!-- Form Body -->
+        <form id="cateringForm" class="form-body">
+            <div class="success-message" id="successMessage">
+                Thank you! Your catering inquiry has been submitted successfully. We'll be in touch within 24 hours.
+            </div>
+
+            <!-- Event Logistics Section -->
+            <div class="section-header">
+                <h3>Event Logistics</h3>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>First Name<span class="required">*</span></label>
+                    <input type="text" name="firstName" required>
+                    <span class="error-message">First name is required</span>
+                </div>
+                <div class="form-group">
+                    <label>Last Name<span class="required">*</span></label>
+                    <input type="text" name="lastName" required>
+                    <span class="error-message">Last name is required</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address<span class="required">*</span></label>
+                <input type="email" name="email" required>
+                <span class="sub-label">example@example.com</span>
+                <span class="error-message">Valid email is required</span>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number<span class="required">*</span></label>
+                <input type="tel" name="phone" required>
+                <span class="sub-label">Please enter a valid phone number</span>
+                <span class="error-message">Phone number is required</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Event Date<span class="required">*</span></label>
+                    <input type="date" name="eventDate" required>
+                    <span class="error-message">Event date is required</span>
+                </div>
+                <div class="form-group">
+                    <label>Guest Count<span class="required">*</span></label>
+                    <input type="number" name="guestCount" required min="1" max="100" placeholder="e.g., 23">
+                    <span class="error-message">Guest count is required</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Event Location / Venue<span class="required">*</span></label>
+                <input type="text" name="location" required>
+                <span class="error-message">Location is required</span>
+            </div>
+
+            <!-- Service Details Section -->
+            <div class="section-header">
+                <h3>Service Details</h3>
+            </div>
+
+            <div class="form-group">
+                <label>Preferred Catering Style<span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" name="cateringStyle" value="Party Trays (Buffet Style)" id="style1" required>
+                        <label for="style1">Party Trays (Buffet Style)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="cateringStyle" value="Dosirak (Lunchboxes)" id="style2">
+                        <label for="style2">Dosirak (Lunchboxes) - Min 5 dosiraks for each option</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="cateringStyle" value="Not sure yet" id="style3">
+                        <label for="style3">Not sure yet. Open to suggestions!</label>
+                    </div>
+                </div>
+                <span class="error-message">Please select a catering style</span>
+            </div>
+
+            <div class="form-group">
+                <label>Service Option<span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-item">
+                        <input type="radio" name="serviceOption" value="Pickup" id="service1" required>
+                        <label for="service1">Pickup (Available at 1545 Fillmore St, San Francisco)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="serviceOption" value="Drop-off" id="service2">
+                        <label for="service2">Drop-off (A delivery fee may apply based on location)</label>
+                    </div>
+                    <div class="radio-item">
+                        <input type="radio" name="serviceOption" value="Setup Service" id="service3">
+                        <label for="service3">Setup Service (Includes 20% of the total order amount)</label>
+                    </div>
+                </div>
+                <span class="error-message">Please select a service option</span>
+            </div>
+
+            <!-- Dietary Requirements Section -->
+            <div class="section-header">
+                <h3>Dietary Requirements</h3>
+            </div>
+
+            <div class="form-group">
+                <label>Dietary Requirements<span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="dietaryReq[]" value="Gluten-Free" id="diet1">
+                        <label for="diet1">Gluten-Free</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="dietaryReq[]" value="Soy-Free" id="diet2">
+                        <label for="diet2">Soy-Free</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="dietaryReq[]" value="Nut-Free" id="diet3">
+                        <label for="diet3">Nut-Free</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="dietaryReq[]" value="Shellfish & Fish-Free" id="diet4">
+                        <label for="diet4">Shellfish & Fish-Free</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="dietaryReq[]" value="Egg-Free" id="diet5">
+                        <label for="diet5">Egg-Free</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="dietaryReq[]" value="Dairy-Free" id="diet6">
+                        <label for="diet6">Dairy-Free</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="dietaryReq[]" value="Vegetarian" id="diet7">
+                        <label for="diet7">Vegetarian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="dietaryReq[]" value="Vegan" id="diet8">
+                        <label for="diet8">Vegan</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" name="dietaryReq[]" value="None" id="diet9">
+                        <label for="diet9">None</label>
+                    </div>
+                </div>
+                <span class="error-message">Please select at least one dietary requirement</span>
+            </div>
+
+            <div class="form-group">
+                <label>Other Dietary Requirements</label>
+                <input type="text" name="otherDietary" placeholder="Any other dietary restrictions we should know about">
+            </div>
+
+            <div class="form-group">
+                <label>Additional Information</label>
+                <textarea name="additionalInfo" placeholder="Any special/custom requests, questions, or additional information you think we should know"></textarea>
+            </div>
+
+            <!-- Menu Selection Section -->
+            <div class="section-header">
+                <h3>Menu Selection<span class="required">*</span></h3>
+            </div>
+
+            <div class="product-section">
+                <div class="filter-container">
+                    <div class="category-filter">
+                        <label>Filter by Category:</label>
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="rice">Rice</option>
+                            <option value="protein">Protein and Main Dishes</option>
+                            <option value="vegetables">Seasoned Vegetable</option>
+                            <option value="street">Korean Street Food</option>
+                            <option value="pancake">Korean Pancake</option>
+                            <option value="side">Side Dish</option>
+                            <option value="kimchi">Kimchi</option>
+                            <option value="soup">Soup and Stew</option>
+                            <option value="boxed">Boxed Meals & Bibimbap</option>
+                            <option value="dessert">Dessert</option>
+                        </select>
+                    </div>
+                    <div class="search-box">
+                        <label>Search Menu:</label>
+                        <input type="text" id="menuSearch" placeholder="Search for items...">
+                    </div>
+                </div>
+
+                <div class="product-grid" id="productGrid"></div>
+                <span class="error-message" id="menuError">Please select at least one menu item</span>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="submit-container">
+                <button type="submit" class="submit-btn">Submit Inquiry</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="menu-data.js"></script>
+    <script src="form-handler.js"></script>
+</body>
+</html>
