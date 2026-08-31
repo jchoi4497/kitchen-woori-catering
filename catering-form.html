@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>Kitchen Woori - Catering Inquiry Form</title>
     <style>
   * {
@@ -16,6 +16,9 @@
     background-color: #FFFBEA;
     padding: 20px;
     line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   .catering-form-wrapper {
@@ -668,14 +671,28 @@
       grid-template-columns: 1fr;
     }
     .catering-product-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .catering-product-card {
+      padding: 10px;
+    }
+    .catering-product-name {
+      font-size: 12px;
+    }
+    .catering-product-description {
+      font-size: 11px;
     }
     .catering-checkbox-group {
       grid-template-columns: 1fr;
     }
     .catering-modal {
-      width: calc(100% - 40px);
+      width: calc(100% - 30px);
       max-width: none;
+      max-height: 70vh;
+      top: 50% !important;
+      left: 50% !important;
+      transform: translate(-50%, -50%) !important;
     }
   }
 </style>
@@ -1714,29 +1731,38 @@
     const addBtn = document.getElementById('modalAddBtn');
     addBtn.textContent = existingData ? 'Update Selection' : 'Add to Selection';
 
-    // Position modal near clicked element
+    // Show modal and position it near the clicked element
     document.getElementById('customModal').classList.add('active');
 
     const modal = document.querySelector('.catering-modal');
     const rect = clickedElement.getBoundingClientRect();
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
 
-    // Position modal to the right of clicked element, or left if not enough space
-    let left = rect.right + 20;
-    let top = rect.top;
+    // Center the modal on the clicked element
+    const clickedCenterX = rect.left + scrollLeft + (rect.width / 2);
+    const clickedCenterY = rect.top + scrollTop + (rect.height / 2);
 
-    // If modal would go off right edge, position to the left instead
+    // Position modal centered on click point, but keep it on screen
+    let left = clickedCenterX - 250; // 250 is half of modal width (500px)
+    let top = clickedCenterY - 50; // Offset slightly above click point
+
+    // Keep modal on screen horizontally
+    if (left < 20) left = 20;
     if (left + 500 > window.innerWidth) {
-      left = Math.max(20, rect.left - 520);
+      left = window.innerWidth - 520;
     }
 
-    // If modal would go off bottom, adjust top position
-    const modalHeight = 600; // approximate
-    if (top + modalHeight > window.innerHeight) {
-      top = Math.max(20, window.innerHeight - modalHeight - 20);
-    }
+    // Keep modal on screen vertically
+    if (top < 20) top = 20;
 
     modal.style.top = top + 'px';
     modal.style.left = left + 'px';
+
+    // Scroll the modal into view if needed
+    setTimeout(() => {
+      modal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
   }
 
   function closeModal() {
