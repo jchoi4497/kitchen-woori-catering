@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0">
     <title>Kitchen Woori - Catering Inquiry Form</title>
     <style>
   * {
@@ -659,26 +659,45 @@
   @media (max-width: 768px) {
     body {
       padding: 10px;
+      font-size: 16px;
+    }
+    .catering-form-wrapper {
+      border-radius: 16px;
     }
     .catering-body {
       padding: 20px 15px;
     }
     .catering-section-header {
       margin: 20px -15px 15px;
+      padding: 12px 15px;
+    }
+    .catering-section-header h3 {
+      font-size: 18px;
     }
     .catering-form-row,
     .catering-filter-container {
       grid-template-columns: 1fr;
     }
+    .catering-form-group label {
+      font-size: 15px;
+    }
+    .catering-form-group input,
+    .catering-form-group select,
+    .catering-form-group textarea {
+      font-size: 16px;
+      padding: 14px;
+    }
     .catering-product-grid {
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
     .catering-product-card {
-      padding: 10px;
+      padding: 12px;
+      border-radius: 10px;
     }
     .catering-product-name {
-      font-size: 12px;
+      font-size: 13px;
+      margin-bottom: 4px;
     }
     .catering-product-description {
       font-size: 11px;
@@ -689,7 +708,7 @@
     .catering-modal {
       width: calc(100% - 30px);
       max-width: none;
-      max-height: 70vh;
+      max-height: 80vh;
       top: 50% !important;
       left: 50% !important;
       transform: translate(-50%, -50%) !important;
@@ -1731,38 +1750,33 @@
     const addBtn = document.getElementById('modalAddBtn');
     addBtn.textContent = existingData ? 'Update Selection' : 'Add to Selection';
 
-    // Show modal and position it near the clicked element
+    // Show modal
     document.getElementById('customModal').classList.add('active');
 
+    // Position modal where user clicked - right at that spot
     const modal = document.querySelector('.catering-modal');
     const rect = clickedElement.getBoundingClientRect();
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
 
-    // Center the modal on the clicked element
-    const clickedCenterX = rect.left + scrollLeft + (rect.width / 2);
-    const clickedCenterY = rect.top + scrollTop + (rect.height / 2);
+    // Position modal right at the clicked card's position
+    let top = rect.top + window.scrollY;
+    let left = rect.left + window.scrollX;
 
-    // Position modal centered on click point, but keep it on screen
-    let left = clickedCenterX - 250; // 250 is half of modal width (500px)
-    let top = clickedCenterY - 50; // Offset slightly above click point
-
-    // Keep modal on screen horizontally
-    if (left < 20) left = 20;
-    if (left + 500 > window.innerWidth) {
-      left = window.innerWidth - 520;
+    // Make sure modal doesn't go off screen to the right
+    const modalWidth = 500;
+    if (left + modalWidth > window.innerWidth) {
+      left = window.innerWidth - modalWidth - 20;
     }
+    if (left < 20) left = 20;
 
-    // Keep modal on screen vertically
-    if (top < 20) top = 20;
+    // Make sure modal doesn't go off screen at bottom
+    const modalHeight = 600; // approximate
+    if (top + modalHeight > window.innerHeight + window.scrollY) {
+      top = Math.max(window.scrollY + 20, top - modalHeight + rect.height);
+    }
+    if (top < window.scrollY + 20) top = window.scrollY + 20;
 
     modal.style.top = top + 'px';
     modal.style.left = left + 'px';
-
-    // Scroll the modal into view if needed
-    setTimeout(() => {
-      modal.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, 100);
   }
 
   function closeModal() {
