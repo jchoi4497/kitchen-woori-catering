@@ -407,9 +407,9 @@
   .catering-modal {
     background: white;
     border-radius: 16px;
-    max-width: 500px;
+    max-width: 420px;
     width: 90%;
-    max-height: 80vh;
+    max-height: 70vh;
     overflow-y: auto;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     position: absolute;
@@ -673,8 +673,9 @@
     .catering-modal {
       width: calc(100% - 40px);
       max-width: none;
-      left: 20px !important;
-      top: 50px !important;
+      left: 50% !important;
+      top: 50% !important;
+      transform: translate(-50%, -50%) !important;
       margin: 0;
     }
   }
@@ -1712,20 +1713,54 @@
     const addBtn = document.getElementById('modalAddBtn');
     addBtn.textContent = existingData ? 'Update Selection' : 'Add to Selection';
 
-    // Position modal near the clicked element
+    // Position modal near the clicked element (desktop only - mobile uses CSS centering)
     const modal = document.querySelector('.catering-modal');
-    const rect = clickedElement.getBoundingClientRect();
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const isMobile = window.innerWidth <= 768;
 
-    modal.style.top = rect.top + scrollTop + 'px';
-    modal.style.left = Math.max(20, rect.left) + 'px';
+    if (!isMobile) {
+      const rect = clickedElement.getBoundingClientRect();
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+      const scrollLeft = window.pageXOffset || document.documentElement.scrollLeft;
 
-    setTimeout(() => {
-      const modalRect = modal.getBoundingClientRect();
-      if (modalRect.right > window.innerWidth) {
-        modal.style.left = window.innerWidth - modalRect.width - 20 + 'px';
-      }
-    }, 0);
+      // Calculate initial position near clicked element
+      let top = rect.top + scrollTop;
+      let left = rect.left + scrollLeft;
+
+      // Use setTimeout to get accurate modal dimensions after it's rendered
+      setTimeout(() => {
+        const modalRect = modal.getBoundingClientRect();
+        const modalWidth = modalRect.width;
+        const modalHeight = modalRect.height;
+
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+        const padding = 20;
+
+        // Check right edge
+        if (left + modalWidth + padding > viewportWidth + scrollLeft) {
+          left = viewportWidth + scrollLeft - modalWidth - padding;
+        }
+
+        // Check left edge
+        if (left < scrollLeft + padding) {
+          left = scrollLeft + padding;
+        }
+
+        // Check bottom edge
+        if (rect.top + modalHeight + padding > viewportHeight) {
+          top = scrollTop + viewportHeight - modalHeight - padding;
+        }
+
+        // Check top edge
+        if (top < scrollTop + padding) {
+          top = scrollTop + padding;
+        }
+
+        modal.style.top = top + 'px';
+        modal.style.left = left + 'px';
+        modal.style.transform = 'none';
+      }, 0);
+    }
 
     document.getElementById('customModal').classList.add('active');
   }
