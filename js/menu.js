@@ -32,7 +32,12 @@ function renderMenu(filter = 'all', search = '') {
       (selectedMenuItems.has(item.id) ? ' selected' : '') +
       (isCustomizable ? ' customizable' : '');
 
+    // Convert item name to image filename (lowercase, replace spaces with hyphens)
+    const imageFileName = item.name.toLowerCase().replace(/\s+/g, '-').replace(/[()]/g, '');
+    const imagePath = `assets/images/${imageFileName}.jpg`;
+
     card.innerHTML = `
+      <img src="${imagePath}" alt="${escapeHtml(item.name)}" class="catering-product-image" onerror="this.onerror=null; this.src='assets/images/${imageFileName}.JPG'; this.onerror=function(){this.style.display='none';}">
       <div class="catering-product-name">${escapeHtml(item.name)}</div>
       ${item.desc ? `<div class="catering-product-description">${escapeHtml(item.desc)}</div>` : ''}
     `;
