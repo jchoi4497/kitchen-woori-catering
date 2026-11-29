@@ -550,9 +550,9 @@ body {
   overflow-y: auto;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
   position: fixed;
-  top: 60px;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   z-index: 1001;
 }
 
@@ -881,7 +881,6 @@ body {
     width: calc(100% - 20px);
     max-width: none;
     max-height: 95vh;
-    top: 10px;
   }
 
   .catering-modal-header {

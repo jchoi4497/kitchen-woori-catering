@@ -9,5 +9,5 @@ let currentStep = 1;                      // Current form step (1-5)
 const totalSteps = 5;
 
 // Notification banner configuration
-const BANNER_MESSAGE = 'All weekends in August are currently fully booked for catering. Weekdays are still available! Thank you for your support!';
+const BANNER_MESSAGE = 'Catering Availability — November Weekends: Fully Booked | January: Closed | December & February: Now Booking';
 const SHOW_BANNER = true;
