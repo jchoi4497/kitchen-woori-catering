@@ -1,0 +1,950 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #FFFBEA;
+  padding: 20px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.catering-form-wrapper {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  max-width: 752px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Welcome Screen */
+.catering-welcome-screen {
+  background: linear-gradient(135deg, #ffe08a 0%, #ffedb3 100%);
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 30px;
+  border-radius: 0 0 24px 24px;
+}
+
+.catering-form-wrapper > .catering-notification-banner.show + .catering-welcome-screen {
+  border-radius: 0 0 24px 24px;
+}
+
+.catering-form-wrapper > .catering-welcome-screen:first-child {
+  border-radius: 24px 24px 24px 24px;
+}
+
+.catering-welcome-content {
+  text-align: center;
+  max-width: 600px;
+}
+
+.catering-welcome-content .catering-logo img {
+  max-width: 200px;
+  height: auto;
+  margin-bottom: 30px;
+}
+
+.catering-welcome-content h1 {
+  color: #2f2500;
+  font-size: 36px;
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.catering-welcome-content p {
+  color: #493f1a;
+  font-size: 18px;
+  line-height: 1.6;
+  margin-bottom: 35px;
+}
+
+.start-inquiry-btn {
+  background-color: #a67c00;
+  color: #ffffff;
+  border: none;
+  padding: 18px 40px;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+  box-shadow: 0 4px 12px rgba(166, 124, 0, 0.3);
+}
+
+.start-inquiry-btn:hover {
+  background-color: #856300;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(166, 124, 0, 0.4);
+}
+
+.catering-header {
+  background-color: #ffe08a;
+  padding: 20px 30px;
+  text-align: center;
+  border-bottom: 2px solid #e7d27a;
+}
+
+.catering-logo {
+  margin-bottom: 20px;
+}
+
+.catering-logo img {
+  max-width: 150px;
+  height: auto;
+}
+
+.catering-header h1 {
+  color: #2f2500;
+  font-size: 24px;
+  margin: 0;
+}
+
+/* Progress Bar */
+.progress-container {
+  background-color: #fff3c4;
+  padding: 20px 30px;
+  border-bottom: 2px solid #e7d27a;
+}
+
+.progress-bar {
+  height: 8px;
+  background-color: #e7d27a;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #a67c00;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  text-align: center;
+  color: #2f2500;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Flashcard Container */
+.catering-body {
+  padding: 30px 38px;
+  position: relative;
+  min-height: 500px;
+}
+
+.form-step {
+  display: none;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.form-step.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.catering-section-header {
+  background-color: #ffe08a;
+  padding: 15px 20px;
+  margin: 0 0 20px 0;
+  border-radius: 10px;
+}
+
+.catering-section-header h3 {
+  color: #2f2500;
+  font-size: 20px;
+  text-align: center;
+}
+
+.catering-form-group {
+  margin-bottom: 20px;
+}
+
+.catering-form-group label {
+  display: block;
+  color: #2f2500;
+  font-weight: bold;
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.catering-required {
+  color: #c62828;
+  margin-left: 4px;
+}
+
+.catering-sub-label {
+  display: block;
+  color: #493f1a;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.catering-form-group input[type='text'],
+.catering-form-group input[type='email'],
+.catering-form-group input[type='tel'],
+.catering-form-group input[type='date'],
+.catering-form-group input[type='number'],
+.catering-form-group textarea,
+.catering-form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #c9a227;
+  border-radius: 10px;
+  background-color: #fffdf7;
+  color: #2b2410;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.catering-form-group select {
+  padding-right: 40px;
+  background-position: right 40px center;
+}
+
+.catering-form-group input:focus,
+.catering-form-group textarea:focus,
+.catering-form-group select:focus {
+  outline: none;
+  border-color: #c9a227;
+  box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.25);
+}
+
+.catering-form-group textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.catering-checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.catering-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.catering-checkbox-item,
+.catering-radio-item {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.catering-checkbox-item:hover,
+.catering-radio-item:hover {
+  background-color: #fff3c4;
+}
+
+.catering-checkbox-item input,
+.catering-radio-item input {
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  cursor: pointer;
+}
+
+.catering-checkbox-item label,
+.catering-radio-item label {
+  margin: 0;
+  font-weight: 500;
+  cursor: pointer;
+  flex: 1;
+}
+
+.catering-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.catering-product-card {
+  background-color: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px;
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+}
+
+.catering-product-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-color: #c9a227;
+}
+
+.catering-product-card.selected {
+  border-color: #a67c00;
+  background-color: #fff3c4;
+}
+
+.catering-product-card.selected::before {
+  content: '✓';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background-color: #a67c00;
+  color: white;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.catering-product-name {
+  font-weight: 700;
+  font-size: 14px;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.catering-product-description {
+  font-size: 12px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+/* Navigation Buttons */
+.form-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 2px solid #e7d27a;
+}
+
+.nav-btn {
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+  border: none;
+  font-family: inherit;
+}
+
+.nav-btn-prev {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.nav-btn-prev:hover:not(:disabled) {
+  background-color: #d0d0d0;
+}
+
+.nav-btn-next {
+  background-color: #a67c00;
+  color: #ffffff;
+  border: 1px solid #8c6800;
+}
+
+.nav-btn-next:hover:not(:disabled) {
+  background-color: #856300;
+  transform: translateY(-2px);
+}
+
+.nav-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.catering-submit-btn {
+  min-width: 200px;
+  padding: 14px 30px;
+  background-color: #a67c00;
+  color: #ffffff;
+  border: 1px solid #8c6800;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.catering-submit-btn:hover {
+  background-color: #856300;
+  transform: translateY(-2px);
+}
+
+.catering-submit-btn:disabled {
+  background-color: #c9a227;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.catering-submit-btn.submitting {
+  background-color: #c9a227;
+  cursor: wait;
+}
+
+.catering-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.catering-error-message {
+  color: #c62828;
+  font-size: 14px;
+  margin-top: 5px;
+  display: none;
+}
+
+.catering-form-group.error input,
+.catering-form-group.error textarea,
+.catering-form-group.error select {
+  border-color: #c62828;
+}
+
+.catering-form-group.error .catering-error-message {
+  display: block;
+}
+
+.catering-success-message {
+  background-color: #4caf50;
+  color: white;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  margin: 20px 30px;
+  display: none;
+  font-size: 18px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+  animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Notification Banner */
+.catering-notification-banner {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 0;
+  position: relative;
+  z-index: 100;
+  display: none;
+  animation: slideDown 0.5s ease-out;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.catering-form-wrapper > .catering-notification-banner {
+  border-radius: 24px 24px 0 0;
+}
+
+.catering-notification-banner.show {
+  display: block;
+}
+
+.catering-notification-content {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.catering-notification-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.catering-notification-message {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 500;
+  font-family: inherit;
+}
+
+.catering-notification-close {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  font-family: inherit;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  line-height: 1;
+  padding: 0;
+}
+
+.catering-notification-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.catering-filter-container {
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* Customization Modal */
+.catering-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1000;
+}
+
+.catering-modal-overlay.active {
+  display: block;
+}
+
+.catering-modal {
+  background: white;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1001;
+}
+
+.catering-modal-header {
+  background-color: #ffe08a;
+  padding: 20px 24px;
+  border-radius: 16px 16px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #e7d27a;
+}
+
+.catering-modal-header h3 {
+  color: #2f2500;
+  font-size: 20px;
+  margin: 0;
+}
+
+.catering-modal-close {
+  background: rgba(47, 37, 0, 0.1);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  color: #2f2500;
+  transition: all 0.2s;
+  line-height: 1;
+  padding: 0;
+}
+
+.catering-modal-close:hover {
+  background: rgba(47, 37, 0, 0.2);
+}
+
+.catering-modal-body {
+  padding: 24px;
+}
+
+.catering-modal-option {
+  margin-bottom: 20px;
+}
+
+.catering-modal-option label {
+  display: block;
+  color: #2f2500;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.catering-modal-option select,
+.catering-modal-option input[type='number'] {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #c9a227;
+  border-radius: 10px;
+  background-color: #fffdf7;
+  color: #2b2410;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.catering-modal-note {
+  font-size: 13px;
+  color: #493f1a;
+  margin-top: 6px;
+  font-weight: normal;
+  background-color: #fff3c4;
+  padding: 10px;
+  border-radius: 8px;
+  border-left: 3px solid #c9a227;
+}
+
+.catering-modal-description {
+  font-size: 14px;
+  color: #493f1a;
+  background-color: #f5f5f5;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.catering-modal-description strong {
+  color: #2f2500;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.catering-modal-footer {
+  padding: 20px 24px;
+  border-top: 1px solid #e7d27a;
+  display: flex;
+  gap: 10px;
+}
+
+.catering-modal-btn {
+  flex: 1;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.catering-modal-btn-cancel {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.catering-modal-btn-cancel:hover {
+  background-color: #d0d0d0;
+}
+
+.catering-modal-btn-add {
+  background-color: #a67c00;
+  color: white;
+}
+
+.catering-modal-btn-add:hover {
+  background-color: #856300;
+}
+
+.catering-modal-btn-add:disabled {
+  background-color: #c9a227;
+  cursor: not-allowed;
+}
+
+/* Selections Display */
+.catering-cart-container {
+  background-color: #fff3c4;
+  border: 2px solid #c9a227;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+  display: none;
+}
+
+.catering-cart-container.has-items {
+  display: block;
+}
+
+.catering-cart-header {
+  font-weight: bold;
+  color: #2f2500;
+  font-size: 18px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.catering-cart-clear {
+  background: none;
+  border: none;
+  color: #c62828;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: normal;
+}
+
+.catering-cart-clear:hover {
+  color: #8b0000;
+}
+
+.catering-cart-item {
+  background-color: white;
+  padding: 12px 15px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e7d27a;
+}
+
+.catering-cart-item-details {
+  flex: 1;
+}
+
+.catering-cart-item-name {
+  font-weight: bold;
+  color: #2f2500;
+  margin-bottom: 4px;
+}
+
+.catering-cart-item-options {
+  font-size: 13px;
+  color: #493f1a;
+  line-height: 1.5;
+}
+
+.catering-cart-item-remove {
+  background: none;
+  border: none;
+  color: #c62828;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 8px;
+  margin-left: 10px;
+}
+
+.catering-cart-item-remove:hover {
+  color: #8b0000;
+}
+
+.catering-cart-item-checkmark {
+  color: #4caf50;
+  font-size: 18px;
+  font-weight: bold;
+  margin-right: 8px;
+}
+
+.catering-product-card.customizable {
+  position: relative;
+}
+
+.catering-product-card.customizable::after {
+  content: '⚙️';
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  font-size: 18px;
+  background-color: #a67c00;
+  color: white;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@media (max-width: 768px) {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    padding: 10px;
+    font-size: 16px;
+  }
+
+  .catering-form-wrapper {
+    border-radius: 16px;
+  }
+
+  .catering-body {
+    padding: 20px 15px;
+  }
+
+  .catering-header h1 {
+    font-size: 24px;
+  }
+
+  .catering-header p {
+    font-size: 14px;
+  }
+
+  .catering-logo img {
+    max-width: 120px;
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+
+  .catering-section-header {
+    margin: 0 0 15px 0;
+    padding: 12px 15px;
+  }
+
+  .catering-section-header h3 {
+    font-size: 18px;
+  }
+
+  .catering-form-row,
+  .catering-filter-container {
+    grid-template-columns: 1fr;
+  }
+
+  .catering-form-group label {
+    font-size: 16px;
+  }
+
+  .catering-form-group input,
+  .catering-form-group select,
+  .catering-form-group textarea {
+    font-size: 16px;
+    padding: 14px;
+    border-width: 2px;
+  }
+
+  .catering-product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .catering-product-card {
+    padding: 12px;
+    border-radius: 10px;
+    border-width: 2px;
+  }
+
+  .catering-product-name {
+    font-size: 14px;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  .catering-product-description {
+    font-size: 12px;
+  }
+
+  .catering-checkbox-group {
+    grid-template-columns: 1fr;
+  }
+
+  .catering-modal {
+    width: calc(100% - 20px);
+    max-width: none;
+    max-height: 95vh;
+    top: 10px;
+  }
+
+  .catering-modal-header {
+    padding: 15px 20px;
+  }
+
+  .catering-modal-header h3 {
+    font-size: 18px;
+  }
+
+  .catering-modal-body {
+    padding: 15px;
+  }
+
+  .catering-modal-footer {
+    padding: 15px 20px;
+  }
+
+  .catering-modal-option {
+    margin-bottom: 15px;
+  }
+
+  .catering-modal-option label {
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .catering-modal-description {
+    font-size: 13px;
+    padding: 10px;
+    margin-bottom: 15px;
+  }
+
+  .catering-welcome-screen {
+    min-height: 400px;
+    padding: 40px 20px;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .catering-form-wrapper > .catering-welcome-screen:first-child {
+    border-radius: 16px;
+  }
+
+  .catering-welcome-content .catering-logo img {
+    max-width: 150px;
+    margin-bottom: 20px;
+  }
+
+  .catering-welcome-content h1 {
+    font-size: 28px;
+  }
+
+  .catering-welcome-content p {
+    font-size: 16px;
+    margin-bottom: 25px;
+  }
+
+  .start-inquiry-btn {
+    padding: 16px 32px;
+    font-size: 16px;
+  }
+
+  .catering-form-wrapper > .catering-notification-banner {
+    border-radius: 16px 16px 0 0;
+  }
+}

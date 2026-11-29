@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0">
+    <title>Kitchen Woori - Catering Inquiry Form</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="catering-form-wrapper">
+  <!-- Notification Banner -->
+  <div class="catering-notification-banner" id="notificationBanner">
+    <div class="catering-notification-content">
+      <div class="catering-notification-icon">⚠️</div>
+      <div class="catering-notification-message" id="notificationMessage"></div>
+      <button class="catering-notification-close" onclick="closeBanner()" title="Dismiss">×</button>
+    </div>
+  </div>
+
+  <!-- Welcome Screen -->
+  <div class="catering-welcome-screen" id="welcomeScreen">
+    <div class="catering-welcome-content">
+      <div class="catering-logo">
+        <img
+          src="https://www.kitchenwoori.com/uploads/b/8bc60f1f83c02af5b27c0875773648fdd764f4b270ed72e9034ac7c857c6a4f0/website_logo_1675118193.png?width=400"
+          alt="Kitchen Woori Logo"
+        />
+      </div>
+      <h1>Catering Inquiry</h1>
+      <p>Welcome! Let us help you plan the perfect Korean catering experience for your event.</p>
+      <button type="button" class="start-inquiry-btn" onclick="startInquiry()">
+        Start Your Inquiry →
+      </button>
+    </div>
+  </div>
+
+
+  <!-- Header (shown after start) -->
+  <div class="catering-header" id="formHeader" style="display: none;">
+    <h1>Catering Inquiry</h1>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-container" style="display: none;">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-text" id="progressText">Step 1 of 4</div>
+  </div>
+
+  <!-- Success Message -->
+  <div class="catering-success-message" id="successMsg">
+    ✓ Thank you! Your catering inquiry has been submitted successfully.<br />
+    A confirmation email has been sent to your email address.<br />
+    We'll respond as soon as possible!
+  </div>
+
+  <!-- Form -->
+  <form id="cateringFormMain" class="catering-body" style="display: none;">
+
+    <!-- STEP 1: Event Logistics -->
+    <div class="form-step active" id="step-1">
+      <div class="catering-section-header"><h3>Event Logistics</h3></div>
+
+      <div class="catering-form-row">
+        <div class="catering-form-group">
+          <label>First Name<span class="catering-required">*</span></label>
+          <input type="text" name="firstName" required />
+          <span class="catering-error-message">First name is required</span>
+        </div>
+        <div class="catering-form-group">
+          <label>Last Name<span class="catering-required">*</span></label>
+          <input type="text" name="lastName" required />
+          <span class="catering-error-message">Last name is required</span>
+        </div>
+      </div>
+
+      <div class="catering-form-group">
+        <label>Email Address<span class="catering-required">*</span></label>
+        <input type="email" name="email" required />
+        <span class="catering-sub-label">example@example.com</span>
+        <span class="catering-error-message">Valid email is required</span>
+      </div>
+
+      <div class="catering-form-group">
+        <label>Phone Number<span class="catering-required">*</span></label>
+        <input type="tel" name="phone" required />
+        <span class="catering-error-message">Phone number is required</span>
+      </div>
+
+      <div class="catering-form-row">
+        <div class="catering-form-group">
+          <label>Event Date<span class="catering-required">*</span></label>
+          <input type="date" name="eventDate" required />
+          <span class="catering-error-message">Event date is required</span>
+        </div>
+        <div class="catering-form-group">
+          <label>Guest Count<span class="catering-required">*</span></label>
+          <input type="number" name="guestCount" required min="1" placeholder="e.g., 23" />
+          <span class="catering-error-message">Guest count is required</span>
+        </div>
+      </div>
+
+      <div class="catering-form-group">
+        <label>Event Location<span class="catering-required">*</span></label>
+        <input type="text" name="location" required />
+        <span class="catering-error-message">Location is required</span>
+      </div>
+    </div>
+
+    <!-- STEP 2: Service Details -->
+    <div class="form-step" id="step-2">
+      <div class="catering-section-header"><h3>Service Details</h3></div>
+
+      <div class="catering-form-group">
+        <label>Preferred Catering Style<span class="catering-required">*</span></label>
+        <div class="catering-radio-group">
+          <div class="catering-radio-item">
+            <input type="radio" name="cateringStyle" value="Party Trays" id="s1" required />
+            <label for="s1">Party Trays (Buffet Style)</label>
+          </div>
+          <div class="catering-radio-item">
+            <input type="radio" name="cateringStyle" value="Lunchboxes" id="s2" />
+            <label for="s2">Dosirak (Lunchboxes)</label>
+          </div>
+          <div class="catering-radio-item">
+            <input type="radio" name="cateringStyle" value="Open to suggestions" id="s3" />
+            <label for="s3">Not sure yet. Open to suggestions!</label>
+          </div>
+        </div>
+        <span class="catering-error-message">Please select a catering style</span>
+      </div>
+
+      <div class="catering-form-group">
+        <label>Service Option<span class="catering-required">*</span></label>
+        <div class="catering-radio-group">
+          <div class="catering-radio-item">
+            <input type="radio" name="serviceOption" value="Pickup" id="sv1" required />
+            <label for="sv1">Pickup</label>
+          </div>
+          <div class="catering-radio-item">
+            <input type="radio" name="serviceOption" value="Drop-off" id="sv2" />
+            <label for="sv2">Drop-off (delivery fee may apply)</label>
+          </div>
+          <div class="catering-radio-item">
+            <input type="radio" name="serviceOption" value="Setup Service + Food Runner" id="sv3" />
+            <label for="sv3">Setup Service + Food Runner (+30%, typically 2 hours)</label>
+          </div>
+        </div>
+        <span class="catering-error-message">Please select a service option</span>
+      </div>
+    </div>
+
+    <!-- STEP 3: Dietary Requirements -->
+    <div class="form-step" id="step-3">
+      <div class="catering-section-header"><h3>Dietary Requirements</h3></div>
+
+      <div class="catering-form-group">
+        <label>Dietary Requirements (Check all that apply)<span class="catering-required">*</span></label>
+        <div class="catering-checkbox-group">
+          <div class="catering-checkbox-item">
+            <input type="checkbox" name="dietary[]" value="None" id="d1" />
+            <label for="d1">None</label>
+          </div>
+          <div class="catering-checkbox-item">
+            <input type="checkbox" name="dietary[]" value="Gluten-Free" id="d2" />
+            <label for="d2">Gluten-Free</label>
+          </div>
+          <div class="catering-checkbox-item">
+            <input type="checkbox" name="dietary[]" value="Soy-Free" id="d3" />
+            <label for="d3">Soy-Free</label>
+          </div>
+          <div class="catering-checkbox-item">
+            <input type="checkbox" name="dietary[]" value="Nut-Free" id="d4" />
+            <label for="d4">Nut-Free</label>
+          </div>
+          <div class="catering-checkbox-item">
+            <input type="checkbox" name="dietary[]" value="Shellfish & Fish-Free" id="d5" />
+            <label for="d5">Shellfish & Fish-Free</label>
+          </div>
+          <div class="catering-checkbox-item">
+            <input type="checkbox" name="dietary[]" value="Egg-Free" id="d6" />
+            <label for="d6">Egg-Free</label>
+          </div>
+          <div class="catering-checkbox-item">
+            <input type="checkbox" name="dietary[]" value="Dairy-Free" id="d7" />
+            <label for="d7">Dairy-Free</label>
+          </div>
+          <div class="catering-checkbox-item">
+            <input type="checkbox" name="dietary[]" value="Vegetarian" id="d8" />
+            <label for="d8">Vegetarian</label>
+          </div>
+          <div class="catering-checkbox-item">
+            <input type="checkbox" name="dietary[]" value="Vegan" id="d9" />
+            <label for="d9">Vegan</label>
+          </div>
+          <div class="catering-checkbox-item">
+            <input type="checkbox" name="dietary[]" value="Other" id="d10" />
+            <label for="d10">Other</label>
+          </div>
+        </div>
+        <span class="catering-error-message">Please select at least one</span>
+      </div>
+    </div>
+
+    <!-- STEP 4: Menu Selection -->
+    <div class="form-step" id="step-4">
+      <div class="catering-section-header"><h3>Menu Selection</h3></div>
+
+      <div class="catering-filter-container">
+        <div class="catering-form-group" style="margin-bottom: 0">
+          <label>Filter by Category:</label>
+          <select id="catFilter">
+            <option value="popular" selected>Most Popular</option>
+            <option value="rice">Rice</option>
+            <option value="protein">Main Dishes</option>
+            <option value="street">Street Food</option>
+            <option value="pancake">Korean Pancakes</option>
+            <option value="sides">Sides & Vegetables</option>
+            <option value="kimchi">Kimchi</option>
+            <option value="soup">Soup & Stew</option>
+            <option value="boxed">Lunchboxes</option>
+            <option value="dessert">Desserts</option>
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div class="catering-form-group" style="margin-bottom: 0">
+          <label>Search:</label>
+          <input type="text" id="menuSearch" placeholder="Search all menu items..." />
+          <span class="catering-sub-label">Searches across all categories</span>
+        </div>
+      </div>
+
+      <div class="catering-product-grid" id="menuGrid"></div>
+
+      <!-- Selected Items Display -->
+      <div class="catering-cart-container" id="customCart">
+        <div class="catering-cart-header">
+          <span>Your Selections</span>
+          <button type="button" class="catering-cart-clear" onclick="clearAllSelections()">
+            Clear All
+          </button>
+        </div>
+        <div id="cartItems"></div>
+      </div>
+    </div>
+
+    <!-- STEP 5: Additional Info -->
+    <div class="form-step" id="step-5">
+      <div class="catering-section-header"><h3>Additional Information</h3></div>
+
+      <div class="catering-form-group">
+        <label>Special Requests or Questions</label>
+        <textarea name="additionalInfo" placeholder="Any special requests or questions..." rows="8"></textarea>
+        <span class="catering-sub-label">Feel free to share any additional details about your event, special requests, or questions you may have.</span>
+      </div>
+
+      <div class="catering-form-group">
+        <label style="font-size: 14px; font-weight: normal; color: #493f1a; line-height: 1.6;">
+          By submitting this form, you agree that Kitchen Woori may contact you regarding your catering inquiry. We typically respond within 24-48 hours.
+        </label>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="form-navigation">
+      <button type="button" class="nav-btn nav-btn-prev" id="prevBtn" onclick="prevStep()" style="display: none;">
+        ← Previous
+      </button>
+      <div style="flex: 1"></div>
+      <button type="button" class="nav-btn nav-btn-next" id="nextBtn" onclick="nextStep()">
+        Next →
+      </button>
+      <button type="submit" class="nav-btn nav-btn-next" id="submitFormBtn" style="display: none;">
+        Submit Inquiry
+      </button>
+    </div>
+
+  </form>
+
+  <!-- Customization Modal -->
+  <div class="catering-modal-overlay" id="customModal" onclick="closeModalOnOverlay(event)">
+    <div class="catering-modal" onclick="event.stopPropagation()">
+      <div class="catering-modal-header">
+        <h3 id="modalTitle">Customize Your Selection</h3>
+        <button type="button" class="catering-modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="catering-modal-body" id="modalBody"></div>
+      <div class="catering-modal-footer">
+        <button
+          type="button"
+          class="catering-modal-btn catering-modal-btn-cancel"
+          onclick="closeModal()"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          class="catering-modal-btn catering-modal-btn-add"
+          id="modalAddBtn"
+          onclick="addToCart()"
+        >
+          Add to Selection
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Load scripts in dependency order -->
+<script src="js/state.js"></script>
+<script src="js/menu-data.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/validation.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/form.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
