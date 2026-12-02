@@ -1,4 +1,4 @@
-MENU ITEMS STILL NEEDING IMAGES (115 remaining)
+MENU ITEMS STILL NEEDING IMAGES (66 remaining)
 ================================================
 
 ✅ = Already have image
@@ -9,32 +9,32 @@ RICE (11 items):
 ❌ steamed-brown-rice-현미밥.jpg
 ✅ steamed-purple-rice-흑미밥.jpg
 ❌ multi-grains-rice-영양찰밥.jpg
-❌ vegetable-fried-rice-야채볶음밥.jpg
-❌ shrimp-fried-rice-새우볶음밥.jpg
+✅ vegetable-fried-rice-야채볶음밥.jpg
+✅ shrimp-fried-rice-새우볶음밥.jpg
 ❌ chicken-fried-rice-치킨볶음밥.jpg
-❌ beef-bulgogi-fried-rice-소불고기-볶음밥.jpg
+✅ beef-bulgogi-fried-rice-소불고기-볶음밥.jpg
 ✅ kimchi-seafood-paella-김치-해물-빠에야.jpg
 ✅ kimchi-spam-fried-rice-김치-스팸-볶음밥.jpg
-❌ vegan-kimchi-fried-rice-비건-김치-볶음밥.jpg
+✅ vegan-kimchi-fried-rice-비건-김치-볶음밥.jpg
 
 MAIN DISHES - BEEF (4 items):
-❌ beef-bulgogi-양념불고기.jpg
+✅ beef-bulgogi-양념불고기.jpg
 ✅ bbq-beef-short-rib-양념-la갈비.jpg
 ✅ braised-beef-short-rib-갈비찜.jpg
-❌ grilled-short-rib-patty-떡갈비.jpg
+✅ grilled-short-rib-patty-떡갈비.jpg
 
 MAIN DISHES - PORK (6 items):
-❌ spicy-pork-bulgogi-돼지불고기.jpg
+✅ spicy-pork-bulgogi-돼지불고기.jpg
 ✅ boiled-pork-belly-보쌈.jpg
-❌ sliced-pork-shank-족발.jpg
-❌ braised-pork-back-rib-w/kimchi-등갈비-김치찜.jpg
+✅ sliced-pork-shank-족발.jpg
+✅ braised-pork-back-rib-w/kimchi-등갈비-김치찜.jpg
 ❌ pork-backbone-with-potato-stew-돼지등뼈-감자탕.jpg
 ✅ pork-cutlet-돈까스.jpg
 
 MAIN DISHES - CHICKEN (10 items):
 ✅ boneless-popcorn-chicken---sweet-닭강정.jpg
 ❌ boneless-popcorn-chicken---spicy-닭강정.jpg
-❌ braised-chicken---soy-sauce-닭볶음탕/찜닭.jpg
+✅ braised-chicken---soy-sauce-닭볶음탕/찜닭.jpg
 ❌ braised-chicken---spicy-닭볶음탕/찜닭.jpg
 ❌ spicy-stir-fried-chicken-dakgalbi-닭갈비.jpg
 ✅ sweet-&-sour-chicken-wing-양념치킨윙.jpg
@@ -44,53 +44,53 @@ MAIN DISHES - CHICKEN (10 items):
 ❌ korean-style-chicken-soup-삼계탕.jpg
 
 MAIN DISHES - SEAFOOD HOT (8 items):
-❌ stir-fried-squid-오징어볶음.jpg
+✅ stir-fried-squid-오징어볶음.jpg
 ❌ braised-pollack-코다리조림.jpg
 ❌ braised-mackerel-w/kimchi-고등어-김치찜.jpg
 ❌ braised-mackerel-고등어-조림.jpg
-❌ garlic-butter-shrimp-마늘-새우볶음.jpg
+✅ garlic-butter-shrimp-마늘-새우볶음.jpg
 ❌ grilled-salmon-연어구이.jpg
-❌ grilled-mackerel-고등어구이.jpg
+✅ grilled-mackerel-고등어구이.jpg
 ❌ grilled-miso-marinated-black-cod-된장양념-은대구구이.jpg
 
 MAIN DISHES - SEAFOOD COLD (5 items):
-❌ seasoned-squid-with-sour-dressing-오징어초무침.jpg
+✅ seasoned-squid-with-sour-dressing-오징어초무침.jpg
 ❌ spicy-seasoned-raw-crab-양념게장.jpg
 ❌ seasoned-sea-snail-with-sour-dressing-골뱅이무침.jpg
-❌ chilled-jellyfish-salad-해파리냉채.jpg
-❌ tuna-poke-salad-참치-포케-샐러드.jpg
+✅ chilled-jellyfish-salad-해파리냉채.jpg
+✅ tuna-poke-salad-참치-포케-샐러드.jpg
 
 SEASONED VEGETABLES (20 items):
-❌ acorn-jelly-도토리묵.jpg
-❌ mungbean-jelly-청포묵.jpg
+✅ acorn-jelly-도토리묵.jpg
+✅ mungbean-jelly-청포묵.jpg
 ❌ seasoned-canola-유채나물무침.jpg
-❌ seasoned-aster-scaber-취나물.jpg
-❌ stir-fried-bellflower-roots-도라지볶음.jpg
-❌ seasoned-soybean-sprout-콩나물.jpg
+✅ seasoned-aster-scaber-취나물.jpg
+✅ stir-fried-bellflower-roots-도라지볶음.jpg
+✅ seasoned-soybean-sprout-콩나물.jpg
 ❌ seasoned-spinach-시금치나물.jpg
-❌ seasoned-braken-고사리나물.jpg
+✅ seasoned-braken-고사리나물.jpg
 ❌ stir-fried-zucchini-w/salted-shrimp-paste-애호박-새우젓-볶음.jpg
 ✅ stir-fried-zucchini-&-mushroom-애호박-버섯-볶음.jpg
 ❌ stir-fried-radish-무나물.jpg
 ❌ seasoned-jullienne-radish-무생채.jpg
 ❌ bellflower-roots-&-cucumber-salad-도라지-오이초무침.jpg
-❌ pickled-cucumber-&-radish-salad-오이-무생채.jpg
+✅ pickled-cucumber-&-radish-salad-오이-무생채.jpg
 ✅ cucumber-salad-오이초무침.jpg
 ✅ seasoned-broccoli-브로콜리무침.jpg
 ❌ korean-inspired-barley-salad-통보리-샐러드.jpg
 ❌ house-salad---lotus-asian-vegan-하우스-샐러드.jpg
 ❌ house-salad---balsamic-olive-&-cheese.jpg
-❌ rainbow-veggie-wraps-무쌈말이.jpg
+✅ rainbow-veggie-wraps-무쌈말이.jpg
 
 KOREAN STREET FOOD (22 items):
-❌ tteok-bokki-떡볶이.jpg
+✅ tteok-bokki-떡볶이.jpg
 ❌ beef-royal-tteok-bokki-궁중-소불고기-떡볶이.jpg
-❌ veggie-gimbap-야채김밥.jpg
-❌ gluten-free-veggie-gimbap-글루텐프리-야채김밥.jpg
+✅ veggie-gimbap-야채김밥.jpg
+✅ gluten-free-veggie-gimbap-글루텐프리-야채김밥.jpg
 ❌ kimchi-gimbap-김치김밥.jpg
 ❌ fishcake-gimbap-어묵김밥.jpg
 ✅ tuna-gimbap-참치김밥.jpg
-❌ dried-shredded-squid-gimbap-진미김밥.jpg
+✅ dried-shredded-squid-gimbap-진미김밥.jpg
 ❌ spicy-pork-gimbap-돼지불고기김밥.jpg
 ✅ beef-bulgogi-gimbap-소불고기-김밥.jpg
 ❌ steamed-dumplings-찐만두.jpg
@@ -107,26 +107,26 @@ KOREAN STREET FOOD (22 items):
 ✅ spam-musubi-스팸-무수비.jpg
 
 KOREAN PANCAKES (13 items):
-❌ crabstick-pancake-게맛살전.jpg
-❌ korean-beef-meatball-소고기-동그랑땡.jpg
-❌ pan-fried-cod-fish-fillet-생선전.jpg
+✅ crabstick-pancake-게맛살전.jpg
+✅ korean-beef-meatball-소고기-동그랑땡.jpg
+✅ pan-fried-cod-fish-fillet-생선전.jpg
 ❌ veggie-pancake-야채전.jpg
-❌ chive-pancake-부추전.jpg
-❌ kimchi-pancake-김치전.jpg
-❌ zucchini-pancake-호박전.jpg
-❌ potato-pancake-감자전.jpg
-❌ mungbean-pancake-녹두전.jpg
+✅ chive-pancake-부추전.jpg
+✅ kimchi-pancake-김치전.jpg
+✅ zucchini-pancake-호박전.jpg
+✅ potato-pancake-감자전.jpg
+✅ mungbean-pancake-녹두전.jpg
 ❌ mungbean-pancake-w/pork-돼지고기-녹두빈대떡.jpg
-❌ seafood-&-green-onion-pancake-해물파전.jpg
-❌ beef-stuffed-jalapeno-pancake-할라피뇨-소고기전.jpg
-❌ rolled-omelet-계란말이.jpg
+✅ seafood-&-green-onion-pancake-해물파전.jpg
+✅ beef-stuffed-jalapeno-pancake-할라피뇨-소고기전.jpg
+✅ rolled-omelet-계란말이.jpg
 
 SIDE DISHES (6 items):
 ✅ japchae-잡채.jpg
 ❌ gluten-free-japchae-글루텐프리-잡채.jpg
 ❌ gluten-free-popcorn-tofu-두부강정.jpg
 ✅ gluten-free-braised-tofu-두부조림.jpg
-❌ braised-potato-감자조림.jpg
+✅ braised-potato-감자조림.jpg
 ❌ stir-fried-fishcake-어묵볶음.jpg
 
 KIMCHI (6 items):
@@ -161,20 +161,20 @@ LUNCHBOXES & BOWLS (9 items):
 ❌ fried-rice-bowl.jpg
 ❌ rice-bowl.jpg
 ❌ bibimbap-bowl.jpg
-❌ bibimbap-bar.jpg
+✅ bibimbap-bar.jpg
 
 DESSERTS (8 items):
-❌ korean-assorted-desserts-모듬-한식-디저트.jpg
-❌ western-assorted-desserts-모듬-양식-디저트.jpg
-❌ assorted-desserts-+-fruits-모듬디저트+과일.jpg
-❌ yak-gwa-약과.jpg
-❌ yak-shik-약식.jpg
-❌ injeolmi-인절미.jpg
-❌ fruits-과일.jpg
-❌ charcuterie-board.jpg
+✅ korean-assorted-desserts-모듬-한식-디저트.jpg
+✅ western-assorted-desserts-모듬-양식-디저트.jpg
+✅ assorted-desserts-+-fruits-모듬디저트+과일.jpg
+✅ yak-gwa-약과.jpg
+✅ yak-shik-약식.jpg
+✅ injeolmi-인절미.jpg
+✅ fruits-과일.jpg
+✅ charcuterie-board.jpg
 
 ================================================
 SUMMARY:
-✅ Have: 23 images
-❌ Still need: 115 images
+✅ Have: 72 images
+❌ Still need: 66 images
 Total: 138 menu items
