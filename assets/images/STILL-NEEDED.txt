@@ -1,4 +1,4 @@
-MENU ITEMS STILL NEEDING IMAGES (66 remaining)
+MENU ITEMS STILL NEEDING IMAGES (64 remaining)
 ================================================
 
 ✅ = Already have image
@@ -153,8 +153,8 @@ SOUP & STEW (13 items):
 ❌ korean-curry-sauce-카레소스.jpg
 
 LUNCHBOXES & BOWLS (9 items):
-❌ woori-lunchbox.jpg
-❌ deluxe-lunchbox.jpg
+✅ woori-lunchbox.jpg
+✅ deluxe-lunchbox.jpg
 ❌ picnic-box.jpg
 ❌ gimbap-lunchbox.jpg
 ❌ kids-lunchbox.jpg
@@ -175,6 +175,6 @@ DESSERTS (8 items):
 
 ================================================
 SUMMARY:
-✅ Have: 72 images
-❌ Still need: 66 images
+✅ Have: 74 images
+❌ Still need: 64 images
 Total: 138 menu items
