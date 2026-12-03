@@ -54,7 +54,12 @@ function showStep(stepNumber) {
     }
   }
 
-  document.querySelector('.catering-form-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Only scroll if the form is visible (not on welcome screen)
+  const formMain = document.getElementById('cateringFormMain');
+  if (formMain && formMain.style.display !== 'none') {
+    document.querySelector('.catering-form-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   saveToLocalStorage();
 }
 
