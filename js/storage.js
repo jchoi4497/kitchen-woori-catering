@@ -61,9 +61,9 @@ function loadFromLocalStorage() {
     }
 
     const restore = confirm(
-      'We found your previous inquiry! Would you like to continue where you left off?\n\n' +
+      'We found a saved order from your previous visit! Would you like to continue where you left off?\n\n' +
       'Click OK to restore your menu selections and inquiry details.\n' +
-      'Click Cancel to start a new inquiry.'
+      'Click Cancel to start a new order.'
     );
 
     if (!restore) {
