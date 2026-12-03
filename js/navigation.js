@@ -22,7 +22,7 @@ function startInquiry() {
   }, 300);
 }
 
-function showStep(stepNumber) {
+function showStep(stepNumber, shouldScroll = false) {
   document.querySelectorAll('.form-step').forEach(step => {
     step.classList.remove('active');
   });
@@ -54,10 +54,12 @@ function showStep(stepNumber) {
     }
   }
 
-  // Only scroll if the form is visible (not on welcome screen)
-  const formMain = document.getElementById('cateringFormMain');
-  if (formMain && formMain.style.display !== 'none') {
-    document.querySelector('.catering-form-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Only scroll when user is actively navigating between steps
+  if (shouldScroll) {
+    const formMain = document.getElementById('cateringFormMain');
+    if (formMain && formMain.style.display !== 'none') {
+      document.querySelector('.catering-form-wrapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   saveToLocalStorage();
@@ -67,14 +69,14 @@ function nextStep() {
   if (validateCurrentStep()) {
     currentStep++;
     if (currentStep > totalSteps) currentStep = totalSteps;
-    showStep(currentStep);
+    showStep(currentStep, true);
   }
 }
 
 function prevStep() {
   currentStep--;
   if (currentStep < 1) currentStep = 1;
-  showStep(currentStep);
+  showStep(currentStep, true);
 }
 
 function showBanner() {
