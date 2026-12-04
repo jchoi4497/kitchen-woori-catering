@@ -3,7 +3,7 @@
 
 document.addEventListener('DOMContentLoaded', function() {
   // Load saved data from localStorage
-  loadFromLocalStorage();
+  // loadFromLocalStorage(); // TEMPORARILY DISABLED - will re-enable with proper modal text later
 
   // Category filter
   const catFilter = document.getElementById('catFilter');
