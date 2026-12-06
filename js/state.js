@@ -9,5 +9,5 @@ let currentStep = 1;                      // Current form step (1-5)
 const totalSteps = 5;
 
 // Notification banner configuration
-const BANNER_MESSAGE = 'Catering Availability — November Weekends: Fully Booked | January: Closed | December & February: Now Booking';
+const BANNER_MESSAGE = 'Catering Availability — December & February: Now Booking | January: Closed';
 const SHOW_BANNER = true;
