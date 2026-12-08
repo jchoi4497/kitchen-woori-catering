@@ -110,6 +110,7 @@ function getCartItemDetails(item) {
     let label = 'Protein';
     if (item.menuItemId === 127) label = 'Type';
     else if (item.menuItemId === 126) label = 'Preferences';
+    else if (item.menuItemId === 124) label = 'Details';
     customDetails = `${label}: ${escapeHtml(item.protein)}`;
   }
 

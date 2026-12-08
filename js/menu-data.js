@@ -214,13 +214,13 @@ const cateringMenuItems = [
     id: 62,
     name: 'Tteok-bokki (떡볶이)',
     category: ['street', 'popular'],
-    desc: 'Spicy rice cake, Gluten Free available',
+    desc: 'Spicy rice cake',
   },
   {
     id: 63,
     name: 'Beef Royal Tteok-bokki (궁중 소불고기 떡볶이)',
     category: ['street'],
-    desc: 'Mild, Gluten Free available',
+    desc: 'Mild',
   },
   {
     id: 64,
@@ -390,9 +390,9 @@ const cateringMenuItems = [
     id: 124,
     name: 'Picnic box',
     category: ['boxed'],
-    desc: 'Yubu, gimbap, chicken & more (Min. 5 per selection)',
-    customizable: true,
-    requiresQuantity: true,
+    desc: 'Customizable picnic box - Please contact us to discuss options',
+    customizable: false,
+    requiresQuantity: false,
   },
   {
     id: 125,
@@ -479,9 +479,8 @@ const proteinOptions = [
   'Braised Chicken - Spicy',
   'Popcorn Chicken - Sweet',
   'Popcorn Chicken - Spicy',
-  'Grilled Chicken Skewers - Soy Sauce',
-  'Grilled Chicken Skewers - Spicy',
   'Garlic Shrimp',
+  'Popcorn Tofu (Vegan, Gluten Free)',
   'Braised Tofu (Vegan, Gluten Free)',
 ];
 

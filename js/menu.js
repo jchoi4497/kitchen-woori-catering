@@ -1,6 +1,7 @@
 // Kitchen Woori Catering - Menu Rendering
 
-const IMAGE_BASE_URL = 'https://jchoi4497.github.io/kitchen-woori-catering/assets/images';
+// Use relative path so it works both locally and on GitHub Pages
+const IMAGE_BASE_URL = './assets/images';
 
 function renderMenu(filter = 'all', search = '') {
   const grid = document.getElementById('menuGrid');

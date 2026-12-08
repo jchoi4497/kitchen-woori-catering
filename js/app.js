@@ -3,7 +3,7 @@
 
 document.addEventListener('DOMContentLoaded', function() {
   // Load saved data from localStorage
-  // loadFromLocalStorage(); // TEMPORARILY DISABLED - will re-enable with proper modal text later
+  loadFromLocalStorage();
 
   // Category filter
   const catFilter = document.getElementById('catFilter');
@@ -32,11 +32,6 @@ document.addEventListener('DOMContentLoaded', function() {
   const form = document.getElementById('cateringFormMain');
   if (form) {
     form.addEventListener('submit', handleFormSubmit);
-
-    // Debounced auto-save for better performance
-    const debouncedSave = debounce(saveToLocalStorage, 500);
-    form.addEventListener('input', debouncedSave);
-    form.addEventListener('change', debouncedSave);
   }
 
   // Initialize

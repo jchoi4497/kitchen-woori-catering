@@ -56,8 +56,11 @@ const MODAL_CONFIGS = {
   123: (data) => createModalDescription('Two main dishes (your choice) + Japchae + White rice + 6 seasonal side dishes')
                  + createSelect('customProtein', 'First Main Dish', proteinOptions, data?.protein)
                  + createSelect('customProtein2', 'Second Main Dish', proteinOptions, data?.protein2),
-  124: (data) => createModalDescription('Select the items you\'d like in your picnic box')
-                 + createCheckboxGrid(picnicBoxItems, data?.items || []),
+  124: (data) => `<div class="catering-modal-description">
+                   <strong>About Picnic Box:</strong><br>
+                   Our Picnic Box can include items such as yubu pockets, gimbap, popcorn chicken, sandwiches, rice balls, fried shrimp, and other assorted items.<br><br>
+                   <strong>Note:</strong> This item is customizable based on your preferences and dietary needs. After submitting your inquiry, we will contact you via email to discuss exactly what you'd like included in your picnic boxes.
+                 </div>`,
   125: (data) => createModalDescription('One type of Gimbap (your choice) + Japchae, Popcorn Chicken, or Popcorn Tofu (your choice) + Two side dishes')
                  + createSelect('customGimbap', 'Gimbap Type', gimbapOptions, data?.gimbap)
                  + createSelect('customSide', 'Side Selection', gimbapLunchSideOptions, data?.side),
@@ -148,11 +151,8 @@ function addToCart() {
       break;
 
     case 124:
-      const selectedItems = picnicBoxItems.filter((_, index) =>
-        document.getElementById(`picnicItem${index}`)?.checked
-      );
-      if (selectedItems.length === 0) return alert('Please select at least one item for the picnic box');
-      cartItem.items = selectedItems;
+      // No validation needed - will discuss details via email
+      cartItem.protein = 'To be discussed via email';
       break;
 
     case 125:
